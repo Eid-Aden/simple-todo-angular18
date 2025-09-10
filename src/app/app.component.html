@@ -1,0 +1,18 @@
+<h1>Welcome to New Projects</h1>
+
+<main class="container">
+  <div class="input-group">
+    <input type="text" placeholder="Add todo" [(ngModel)]="newDescription" />
+    <button (click)="addTodo()">Add</button>
+  </div>
+
+  <ul class="todo-list">
+    <li *ngFor="let todoNew of todoList; let i = index" [ngClass]="{ completed: todoNew.completed }">
+      <input type="checkbox" [checked]="todoNew.completed" (change)="togleCompletion(i)" />
+      <span>{{ todoNew.description }}</span>
+      <button (click)="deleteDescription(todoNew.id)">Delete</button>
+    </li>
+  </ul>
+</main>
+
+<router-outlet />
